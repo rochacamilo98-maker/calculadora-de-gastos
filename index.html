@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Gastos Mensuales</title>
+    
+    <style>
+        /* Estilos básicos para dar un diseño ordenado y limpio */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Calculadora de Gastos Mensuales</h2>
+        
+        <!-- Formulario de ingreso de datos -->
+        <form id="form-gastos">
+            
+            <!-- Salario Mensual -->
+            <div class="campo">
+                <label for="salario">Salario Mensual ($):</label>
+                <input type="number" id="salario" placeholder="Ej. 1500000" min="0" required>
+            </div>
+
+            <hr>
+            <h3>Gastos</h3>
+
+            <!-- Gastos Específicos -->
+            <div class="campo">
+                <label for="renta">Renta / Vivienda ($):</label>
+                <input type="number" id="renta" class="gasto-input" placeholder="0" min="0">
+            </div>
+
+            <div class="campo">
+                <label for="transporte">Transporte ($):</label>
+                <input type="number" id="transporte" class="gasto-input" placeholder="0" min="0">
+            </div>
+
+            <div class="campo">
+                <label for="alimentacion">Alimentación ($):</label>
+                <input type="number" id="alimentacion" class="gasto-input" placeholder="0" min="0">
+            </div>
+
+            <div class="campo">
+                <label for="servicios">Servicios Públicos ($):</label>
+                <input type="number" id="servicios" class="gasto-input" placeholder="0" min="0">
+            </div>
+
+            <div class="campo">
+                <label for="otros">Otros Gastos ($):</label>
+                <input type="number" id="otros" class="gasto-input" placeholder="0" min="0">
+            </div>
+
+            <!-- Botón para ejecutar el cálculo -->
+            <button type="button" onclick="calcularPresupuesto()">Calcular Gastos</button>
+        </form>
+
+        <!-- Bloque donde JavaScript insertará el resultado -->
+        <div id="resultado" class="resultado" style="display: none;">
+            <h3>Resumen Financiero</h3>
+            <p><strong>Total Gastos:</strong> $<span id="total-gastos">0</span></p>
+            <p><strong>Saldo Restante:</strong> $<span id="saldo-restante">0</span></p>
+            <p id="mensaje-estado"></p>
+        </div>
+    </div>
+
+    <!-- Vinculación del archivo JavaScript externo -->
+    <script src="java.js"></script>
+</body>
+</html>
